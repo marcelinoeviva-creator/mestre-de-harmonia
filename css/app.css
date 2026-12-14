@@ -36,6 +36,11 @@
 
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 
+/* O app é escuro: o iPad pinta o que fica sem cor (a faixa da hora e da
+   bateria, por exemplo) com a cor de fundo sólida da página. Sem ela, no
+   iPadOS 26 a faixa de cima saía clara (foto de 14/12). */
+:root{ color-scheme:dark; background-color:var(--bg); }
+
 html,body{
   height:100%; margin:0; overflow:hidden;
   background:
@@ -47,11 +52,13 @@ html,body{
   -webkit-text-size-adjust:100%;
   -webkit-user-select:none; user-select:none;
   overscroll-behavior:none;
+  background-color:var(--bg);
 }
 
+/* A barra do topo desce por trás da hora e da bateria, em vez de deixar
+   essa faixa por conta do sistema. */
 body{
   display:flex; flex-direction:column;
-  padding-top: env(safe-area-inset-top, 0px);
 }
 
 button{ font-family:inherit; font-size:inherit; color:inherit; cursor:pointer; }
@@ -62,9 +69,9 @@ h1,h2,h3{ margin:0; font-family:var(--serif); font-weight:600; letter-spacing:.0
 
 /* ─────────────── Cabeçalho ─────────────── */
 .topbar{
-  flex:0 0 auto; height:68px;
+  flex:0 0 auto; height:calc(68px + env(safe-area-inset-top, 0px));
   display:flex; align-items:center; justify-content:space-between;
-  padding:0 16px;
+  padding:env(safe-area-inset-top, 0px) 16px 0;
   background:linear-gradient(180deg,#101a30,#0b1222);
   border-bottom:1px solid var(--line);
   box-shadow:0 2px 14px #0008;
@@ -507,7 +514,7 @@ h1,h2,h3{ margin:0; font-family:var(--serif); font-weight:600; letter-spacing:.0
   .dx-info span{ display:none; }
   .dx-go{ min-width:0; padding:0 14px; font-size:14px; }
 
-  .topbar{ height:58px; padding:0 10px; gap:8px; }
+  .topbar{ height:calc(58px + env(safe-area-inset-top, 0px)); padding:env(safe-area-inset-top, 0px) 10px 0; gap:8px; }
   .brand-mark{ width:38px; height:38px; }
   .brand-text h1{ font-size:15px; }
   .lodge-name{ display:none; }

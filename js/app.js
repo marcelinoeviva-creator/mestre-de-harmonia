@@ -24,7 +24,7 @@ let pedido = null;        // { id, trackId, titulo, confirmado, incerto, antes, 
    resposta. Existe para diagnosticar no iPad de verdade: uma foto dele
    mostra se o pedido chegou, se a música começou, quando, e se o próprio
    painel estava com o áudio do aparelho no instante do toque. */
-const VERSAO = '11/11-b';   // aparece em Ajustes e no resumo de falha: diz qual versão está no iPad
+const VERSAO = '14/12-a';   // aparece em Ajustes e no resumo de falha: diz qual versão está no iPad
 const registro = [];
 let t0Pedido = 0;
 function reg(msg){
